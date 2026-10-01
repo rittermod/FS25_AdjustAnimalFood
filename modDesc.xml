@@ -38,42 +38,42 @@ Documentation and source code at https://github.com/rittermod/FS25_AdjustAnimalF
 
 Changelog:
 1.0.0.0:
-- Stable release (no functional changes from 0.12.0.0)
+- Changed from Beta to Stable - no functional changes from 0.12.0.0
 
 0.12.0.0:
 - Added food consumption multiplier (0.01x to 100x) to speed up or slow down how fast animals eat
-- Consumption multiplier is opt-in (disabled by default)
-- Auto-disables consumption multiplier when known incompatible mods detected
-- Bounds validation with warning and clamping for invalid multiplier values
+- Added the consumption multiplier as opt-in, disabled by default
+- Added automatic disabling of the consumption multiplier when known incompatible mods are detected
+- Added bounds validation that warns and clamps invalid multiplier values
 
 0.11.0.0:
-- Change animal feeding behavior between SERIAL and PARALLEL consumption modes
-- Reorganized XML documentation with brief readme and comprehensive guide at end
-- Quick-start examples for common customization tasks
-- Improved XML readability with cleaner configuration section
+- Added switching of animal feeding behavior between SERIAL and PARALLEL consumption modes
+- Improved XML readability with a cleaner configuration section
+- Reorganized XML documentation with a brief readme and a comprehensive guide at the end
+- Added quick-start examples for common customization tasks
 
 0.10.0.0:
-- Added custom content support: add food groups to animals, ingredients to mixtures and recipes
-- Custom additions persist through save/reload cycles
-- XML order preserved for food groups (affects UI display)
-- Automatic validation and normalization of custom content
-- Full compatibility with map-added content
+- Added custom content support - add food groups to animals, and ingredients to mixtures and recipes
+- Added persistence of custom additions through save/reload cycles
+- Added preservation of XML order for food groups, which affects UI display
+- Added automatic validation and normalization of custom content
+- Added full compatibility with map-added content
 
 0.9.0.0:
 - Added disabling feature for food groups and ingredients
-- Generated XML files now include inline documentation and examples
-- Disabled items are preserved in XML across save cycles
-- Automatic weight/ratio normalization when items are disabled
+- Added preservation of disabled items in XML across save cycles
+- Added automatic weight/ratio normalization when items are disabled
+- Added inline documentation and examples to generated XML files
 
 0.8.0.0:
 - Added multiplayer support
 - Improved code stability and performance
-- Bug fixes and optimizations
+- Fixed assorted bugs and optimized performance
 
 0.7.0.0:
-- Initial beta release
-- Complete animals/mixtures/recipes support
-- XML merging with game defaults and updates
+- Added the initial beta release
+- Added complete animals, mixtures, and recipes support
+- Added XML merging with game defaults and updates
         ]]>        </en>
     </description>
 
