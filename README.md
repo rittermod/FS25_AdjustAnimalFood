@@ -1,91 +1,39 @@
-# FS25_AdjustAnimalFood
+[![Download Latest Release](https://img.shields.io/badge/Download-Latest_Release-orange?style=for-the-badge&logo=github)](https://github.com/rittermod/FS25_AdjustAnimalFood/releases/latest/download/FS25_AdjustAnimalFood.zip)
 
-Why shouldn't chickens eat oats if you want them to? Or make grass more effective for cows? This mod gives you control over food effectiveness, crop assignments, mixed feed recipes, TMR compositions, serial/parallel consumption, and food consumption speed.
+# Adjust Animal Food
 
-Adjust Animal Food allows you to customize the animal feeding system in Farming Simulator 2025 through an XML configuration file. Control food group effectiveness (productionWeight), consumption preferences (eatWeight), feeding mode (consumptionType), and consumption speed with a configurable multiplier (0.01x to 100x) - all without modifying map files.
+Why shouldn't chickens eat oats if you want them to? Or make grass more effective for cows? Adjust Animal Food gives you control over food effectiveness, crop assignments, mixed feed recipes, TMR recipes, feeding order and how fast animals eat.
 
-Supports multiplayer.
-
-## Notes
-
-**XML Editing Required:** There is no in-game UI. Configuration is done by editing an XML file that's automatically generated in your savegame folder. If you're not comfortable editing XML files, this mod may not be for you.
-
-You can:
-- Add custom food groups to animals and custom ingredients to mixtures/recipes
-- Disable unwanted food groups or ingredients (except Grass)
-- Adjust food effectiveness and feeding behavior (productionWeight, eatWeight, consumptionType)
-- Change which crops belong to each food group (fillTypes)
-- Modify mixed feed recipes and ingredient proportions
-- Customize TMR/forage recipe compositions and ranges
-- Control serial/parallel consumption and consumption speed (0.01x to 100x)
-
-You cannot:
-- Add or delete animal types (only modify existing: COW, PIG, CHICKEN, SHEEP, HORSE)
-- Add or delete mixtures/recipes (only modify existing: PIGFOOD, FORAGE)
-- Disable the Grass food group (causes game hang - you can change its weights)
-
-Documentation, source code and issue tracker at https://github.com/rittermod/FS25_AdjustAnimalFood
+There is no in-game menu: you make every change in aaf_AnimalFood.xml, a file the mod writes into your savegame folder when you first save. The file lists the food setup of your game, maps, DLCs and mods included, and explains each setting with examples.
+Exit the savegame before you edit the file: the changes apply when the savegame loads, and saving in game rewrites the file.
 
 ## Features
 
-- **Add Custom Content**: Add custom food groups to animals, extra ingredients to mixtures, and additional ingredients to TMR recipes
-- **Disable Food Groups & Ingredients**: Remove unwanted food groups, mixture ingredients, or recipe ingredients from the game (except Grass)
-- **Adjust Food Effectiveness**: Modify productionWeight, eatWeight, and consumptionType for all animal types
-- **Custom Crop Assignments**: Add or remove crops from any food group (e.g., add oat to chicken feed)
-- **Mixed Feed Customization**: Adjust ingredient proportions and crop types for mixed feeds like pig food
-- **Recipe Control**: Customize TMR/forage recipes with precise min/max percentage ranges
-- **Serial & Parallel Consumption**: Choose whether animals eat food groups one at a time (SERIAL) or all at once (PARALLEL)
-- **Consumption Speed Control**: Adjust how fast animals consume food with a configurable multiplier (0.01x to 100x)
-- **Per-Savegame Configuration**: Each savegame gets its own XML file for independent customization
-- **Automatic Updates**: Configuration file is automatically updated with any new content on each load
-- **Automatic Normalization**: Remaining ingredients automatically adjust when you disable or modify items
-- **Schema-Validated Configuration**: Uses the game's built-in AnimalFoodSystem schema for robust, error-checked XML handling
-- **Intelligent Merging**: Your XML overrides customizations while automatically adding new content from mods or game updates
+- Change how well each food group works for each animal
+- Choose which crops belong to each food group, for example oats for chickens
+- Add your own food groups, or remove the ones you do not want
+- Change the ingredients and their shares in pig feed and other mixed feeds
+- Change TMR recipes: each ingredient's allowed range and crops, and extra or removed ingredients
+- Switch an animal between eating one food after another and eating all its foods at once, in shares you set
+- Speed up or slow down how fast animals eat (off until you switch it on)
+- Each savegame keeps its own file, and new food groups from maps, mods and game updates are added to it
+- Multiplayer support: the server's file applies to every player
 
+## Notes
 
-## Installation
+- Known bug: with Soil Compaction installed, aaf_AnimalFood.xml is not saved and disappears from the savegame folder
+- Never remove the Grass food group: the game hangs. You can still change its values.
+- The game's animals menu shows at most five food groups per animal, so keep no more than five active
+- Animal types, mixed feeds and TMR recipes can be changed, but not added or removed
+- The file uses the food group names of your game language. After a language change, rename the groups in the file or delete it to start fresh.
 
-1. Download the latest release zip file
-2. Move or copy the zip file into your Farming Simulator 2025 mods folder, typically located at:
-   - Windows: `Documents/My Games/FarmingSimulator2025/mods`
-   - macOS: `~/Library/Application Support/FarmingSimulator2025/mods`
-3. Make sure you don't have any older versions of the mod installed in the mods folder
+## Changelog
 
-## Usage
-
-The mod works through XML configuration files that are automatically created for each savegame:
-
-### First Time Setup
-
-1. **Start your game** with the mod installed and load your savegame
-2. **Save and exit the game** - the mod will create `aaf_AnimalFood.xml` in your savegame folder
-3. **Locate the XML file** in your savegame directory:
-   - Windows: `Documents/My Games/FarmingSimulator2025/savegameX/aaf_AnimalFood.xml`
-   - macOS: `~/Library/Application Support/FarmingSimulator2025/savegameX/aaf_AnimalFood.xml`
-4. **Edit the XML** with any text editor to customize your animal food system
-5. **Load your savegame** - changes take effect immediately
-
-### Making Changes
-
-- The XML file contains all current game defaults when first created
-- **The file includes documentation and examples** showing how to use features like disabling items
-- Edit any values you want to change (see Configuration Reference below)
-- Values you don't change remain at game defaults
-- Changes are applied every time you load the savegame
-- The file is automatically updated if new content is added (mods, game updates)
-
-### Important Notes
-
-- **5-Entry Limit**: Keep total **active** (non-disabled) food groups/ingredients to **5 or fewer** per animal/mixture/recipe. The game may not display or handle more than 5 correctly. If you want to add custom entries, consider disabling existing ones first.
-- **CRITICAL - Never Disable Grass**: Do NOT disable the Grass food group for any animal. The game's Meadow system has an internal dependency on Grass configuration and disabling it will cause the game to hang. Other food groups may have similar hidden dependencies - disable with caution.
-- **Language-Specific**: The generated XML uses your game's language (e.g., "Hay" in English, "Heu" in German)
-- **Backup First**: Always back up your XML before making major changes
-- **Order Matters**: Keep the order of food groups and ingredients in the order they should appear in the UI display
-- **Invalid Values**: Unknown crop names or invalid values will be logged but won't crash the game
+See [CHANGELOG.md](CHANGELOG.md)
 
 ## Configuration Reference
 
-The XML file has three main sections: animals, mixtures, and recipes.
+The XML file has four sections: animals, mixtures, recipes, and the consumption multiplier.
 
 ### Animals Section
 
@@ -192,7 +140,6 @@ Control how fast animals consume their food supply. This feature is **disabled b
 
 **Notes:**
 - This feature only affects consumption **rate**, not food effectiveness (use `productionWeight` for that)
-- Automatically disabled if incompatible mods are detected (e.g., FS25_RealisticLivestock)
 - Server-authoritative in multiplayer: multiplier is applied on server, clients see the results
 
 ## Practical Examples
@@ -221,7 +168,7 @@ Find the grain food group for chickens and add OAT to fillTypes:
 <foodGroup title="Grain" productionWeight="1.00" eatWeight="1.00" fillTypes="WHEAT BARLEY SORGHUM OAT"/>
 ```
 
-Chickens can now eat oat along with other grains. 
+Chickens can now eat oat along with other grains.
 
 ### Adjust Pig Feed Recipe
 
@@ -249,7 +196,7 @@ Your TMR mixer will now accept up to 80% silage instead of the default 75%.
 
 ### Add Alfalfa Silage as Alternative
 
-If there are custom filltypes from maps and mods they can be added. 
+If there are custom filltypes from maps and mods they can be added.
 ALFALFA_FERMENTED to the silage ingredient if the map has alfalfa silage:
 
 ```xml
@@ -355,14 +302,14 @@ Want to add a custom food group? Remember the 5-entry limit! COW has 4 vanilla f
 </animal>
 ```
 
-**⚠️ Don't do this (6 active entries will cause problems):**
+**Don't do this (6 active entries will cause problems):**
 ```xml
 <!-- BAD: 4 vanilla + 2 custom = 6 active entries -->
 <foodGroup title="Oat" productionWeight="1.0" eatWeight="1.0" fillTypes="OAT"/>
 <foodGroup title="Barley" productionWeight="1.0" eatWeight="1.0" fillTypes="BARLEY"/>
 ```
 
-Same principle applies to mixtures and recipes - keep active entries ≤ 5.
+Same principle applies to mixtures and recipes - keep active entries at 5 or fewer.
 
 ### Speed Up Food Consumption (Testing/Fast-Forward)
 
@@ -388,23 +335,6 @@ Reduce consumption rate to make food last longer:
 
 Animals eat half as fast. Food supplies last twice as long.
 
-## How It Works
-
-The mod integrates with Farming Simulator's animal food system through several mechanisms:
-
-- **Schema Validation**: Uses `AnimalFoodSystem.xmlSchema` to load and validate XML configuration files with the game's built-in schema
-- **Lifecycle Hooks**: Hooks into `BaseMission.loadMapFinished` to initialize after the game loads map data
-- **Auto-Save Integration**: Hooks into `FSBaseMission.saveSavegame` to update the XML file when you save your game
-- **Merging**: When loading, the mod:
-  1. Reads the game's current animal food system defaults
-  2. Loads your XML customizations
-  3. Merges them (XML values override, but new game content is added)
-  4. Applies the merged configuration to the game
-  5. Saves the merged result back to XML for next time
-- **Direct System Modification**: Updates `g_currentMission.animalFoodSystem` data structures that the game reads for animal behavior
-- **Automatic Normalization**: Mixture weights and recipe ratios are automatically normalized to prevent invalid configurations
-
-
 ## Troubleshooting
 
 ### Changes Don't Take Effect
@@ -417,7 +347,6 @@ The mod integrates with Farming Simulator's animal food system through several m
 
 - `Unknown fillType 'XXX'`: You used a crop name that doesn't exist - check spelling or remove it
 - `Failed to load XML`: XML syntax error - check for missing quotes, unclosed tags, or special characters
-- `AnimalFoodSystem not available`: The mod loaded too early - this is usually harmless and will self-correct
 
 ### Want to Reset to Defaults
 
@@ -425,17 +354,8 @@ The mod integrates with Farming Simulator's animal food system through several m
 2. Load your savegame
 3. A fresh XML with current game defaults will be created
 
-### Multiple Mods Conflict
-
-The merging system should handle most conflicts automatically. If you have issues:
-- The last-loaded mod's XML values will take precedence
-- Check if other mods modify the same animal food values
-- Try loading this mod last (rename to start with "zzz" if needed)
-
 ### Consumption Multiplier Not Working
 
 - Make sure `disabled="false"` is set (the feature is disabled by default)
-- Check the game log for "Incompatible mod detected" warning - the multiplier is automatically disabled when conflicting mods like FS25_RealisticLivestock are active
 - Verify the multiplier value is between 0.01 and 100
 - In multiplayer, the multiplier only applies on the server - clients see the results but don't apply the hook themselves
-

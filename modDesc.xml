@@ -8,33 +8,26 @@
     </title>
 
     <description>
-        <en><![CDATA[Why shouldn't chickens eat oats if you want them to? Or make grass more effective for cows?
-This mod gives you control over food effectiveness, crop assignments, mixed feed recipes, TMR compositions, serial/parallel consumption, and food consumption speed.
+        <en><![CDATA[
+Why shouldn't chickens eat oats if you want them to? Or make grass more effective for cows? Adjust Animal Food gives you control over food effectiveness, crop assignments, mixed feed recipes, TMR recipes, feeding order and how fast animals eat.
 
-Supports multiplayer.
-
-Notice:
-- Customizations are done by editing an XML file generated in your savegame folder. No in-game UI is provided.
+There is no in-game menu: you make every change in aaf_AnimalFood.xml, a file the mod writes into your savegame folder when you first save. The file lists the food setup of your game, maps, DLCs and mods included, and explains each setting with examples.
+Exit the savegame before you edit the file: the changes apply when the savegame loads, and saving in game rewrites the file.
 
 Features:
-- Add custom food groups to animals and custom ingredients to mixtures/recipes
-- Disable unwanted food groups or ingredients (except Grass)
-- Adjust food effectiveness and feeding behavior (productionWeight, eatWeight, consumptionType)
-- Change which crops belong to each food group (fillTypes)
-- Modify mixed feed recipes and ingredient proportions
-- Customize TMR/forage recipe compositions and ranges
-- Control serial/parallel consumption and consumption speed (0.01x to 100x)
+- Choose which crops belong to each food group, for example oats for chickens
+- Add your own food groups, or remove the ones you do not want
+- Change the ingredients and their shares in pig feed and other mixed feeds
+- Change TMR recipes: each ingredient's allowed range and crops, and extra or removed ingredients
+- Switch an animal between eating one food after another and eating all its foods at once, in shares you set
+- Speed up or slow down how fast animals eat (off until you switch it on)
+- Multiplayer support: the server's file applies to every player
 
-Limitations:
-- Cannot disable Grass food group - causes game hang
-- Cannot add/delete animal types or mixtures/recipes
-- Consumption multiplier auto-disables with incompatible mods
+Notes:
+- Known bug: with Soil Compaction installed, aaf_AnimalFood.xml is not saved and disappears from the savegame folder
+- Never remove the Grass food group: the game hangs. You can still change its values.
 
-Usage:
-- Configuration file (aaf_AnimalFood.xml) is created in your savegame folder on first save
-- Edit the XML to customize, changes apply on every load
-
-Documentation and source code at https://github.com/rittermod/FS25_AdjustAnimalFood
+Source: https://github.com/rittermod/FS25_AdjustAnimalFood
 
 Changelog:
 1.0.0.0:
